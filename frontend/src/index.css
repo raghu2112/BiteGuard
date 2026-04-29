@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f3fcef;
+  color: #161d16;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-br from-[#006e2f] to-[#22c55e] text-white font-semibold rounded-3xl 
+           shadow-nourish hover:shadow-nourish-lg hover:scale-[1.02] active:scale-[0.98]
+           transition-all duration-200 ease-out;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 bg-[#afefb4] text-[#346e40] font-semibold rounded-3xl 
+           hover:bg-[#96d59d] transition-all duration-200;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 bg-transparent text-[#006e2f] font-semibold rounded-3xl 
+           border-2 border-[#006e2f]/30 hover:border-[#006e2f] transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-surface-lowest rounded-3xl shadow-nourish p-6;
+  }
+  
+  .card-tonal {
+    @apply bg-surface-low rounded-3xl p-6;
+  }
+
+  .chip {
+    @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+
+  .chip-inactive {
+    @apply chip bg-surface-high text-on-surface-variant hover:bg-surface-highest;
+  }
+
+  .chip-active {
+    @apply chip bg-nourish-500 text-white;
+  }
+
+  .nav-link {
+    @apply px-4 py-2 text-sm font-medium text-on-surface-variant hover:text-[#006e2f] 
+           rounded-full transition-all duration-200;
+  }
+
+  .nav-link-active {
+    @apply px-4 py-2 text-sm font-medium text-[#006e2f] bg-nourish-100 
+           rounded-full transition-all duration-200;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-on-surface tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-on-surface-variant text-base mt-1;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-surface-lowest rounded-2xl text-on-surface 
+           placeholder:text-on-surface-variant/50 outline-none
+           focus:ring-2 focus:ring-[#006e2f]/20 transition-all duration-200;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #bccbb9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6d7b6c;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
